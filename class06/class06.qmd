@@ -1,7 +1,7 @@
 ---
 title: "Class 6: R Functions"
 author: "Tiffani Chou (200060122)"
-format: pdf
+format: html
 toc: true
 ---
 

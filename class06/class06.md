@@ -131,7 +131,7 @@ arguments** (i.e. inputs I must give that dont have a default value)
 sample(x=1:10, size=1)
 ```
 
-    [1] 8
+    [1] 5
 
 We can use this with “A” “C” “G” and “T” as input x to make random
 nucleotide sequences:
@@ -141,7 +141,7 @@ nucleotide sequences:
 sample(x=c("A","C","G","T"), size=6, replace = TRUE)
 ```
 
-    [1] "A" "G" "C" "T" "T" "A"
+    [1] "T" "T" "T" "C" "C" "C"
 
 Cool! We have a working snippet of code that does something useful! This
 can serve as the *body* of our first `generate_dna()` function.
@@ -158,7 +158,7 @@ generate_dna <- function(len) {
 generate_dna(6)
 ```
 
-    [1] "A" "G" "T" "C" "T" "T"
+    [1] "A" "C" "C" "T" "A" "G"
 
 > Q2b. Your second version should optionally be able to return either a
 > multi-element vector of single character nucleotides (as before) or a
@@ -204,19 +204,19 @@ generate_dna <- function(len, collapse=FALSE) {
 generate_dna(6, collapse = F)
 ```
 
-    [1] "G" "G" "A" "A" "G" "A"
+    [1] "C" "A" "T" "C" "G" "C"
 
 ``` r
 generate_dna(6, collapse = T)
 ```
 
-    [1] "ATAAGG"
+    [1] "GCTAAA"
 
 ``` r
 generate_dna(6)
 ```
 
-    [1] "G" "C" "T" "A" "C" "C"
+    [1] "A" "C" "T" "A" "G" "A"
 
 > **Q2c.** Finally, create a final version of your function that prints
 > out a FASTA format sequence with an id line indicating the sequence
@@ -252,7 +252,7 @@ x <- generate_dna(10, fasta=T)
 ```
 
     >length10
-    TCAAAATGCA
+    TTAAGCACGC
 
 ## A new generate protein function
 
@@ -294,7 +294,7 @@ x <- generate_protein(10, fasta = T)
 ```
 
     >length10
-    QPCSWSIMGE
+    LHDYPMAGRS
 
 ## Generate random protein sequences of length 6 to 13
 
@@ -309,56 +309,56 @@ x <- generate_protein(6, fasta=T)
 ```
 
     >length6
-    GEESRV
+    SKHAIS
 
 ``` r
 x <- generate_protein(7, fasta=T)
 ```
 
     >length7
-    VMHQSNE
+    CNAELDL
 
 ``` r
 x <- generate_protein(8, fasta=T)
 ```
 
     >length8
-    KCREWPPM
+    YNKHPCRV
 
 ``` r
 x <- generate_protein(9, fasta=T)
 ```
 
     >length9
-    FELKWRQER
+    EYLKANVLA
 
 ``` r
 x <- generate_protein(10, fasta=T)
 ```
 
     >length10
-    FGCQVLQHGH
+    KCAMDGSNNY
 
 ``` r
 x <- generate_protein(11, fasta=T)
 ```
 
     >length11
-    SCCAKHDVHDQ
+    KRWKLCGYGTG
 
 ``` r
 x <- generate_protein(12, fasta=T)
 ```
 
     >length12
-    HLIGLDWDAMFH
+    MHRNGLMVFIDS
 
 ``` r
 x <- generate_protein(13, fasta=T)
 ```
 
     >length13
-    LTDPWLKIPSKIK
+    MRAEFSNPCASSD
 
 We can do this for a `for()` loop:
 
@@ -391,28 +391,28 @@ for(len in 6:13) {
 ```
 
     >length6
-    GNYDRM
+    KWFISW
 
     >length7
-    MGEICCS
+    RWMMAAI
 
     >length8
-    CLTSCGEK
+    YRETSTPA
 
     >length9
-    QLGDEPLHV
+    MITWHMYKG
 
     >length10
-    NWMWLFTTEQ
+    WCPNLNYKMS
 
     >length11
-    HYYEQDHFTKN
+    KHIHGDTVLFN
 
     >length12
-    SLWGMDMRHKFT
+    NPPSRHLDSEYW
 
     >length13
-    RDATNTVSLPCSK
+    ILCNAPWAHLPHF
 
 ``` r
 # Apply generate_protein from lengths 6 to 13 in FASTA format
@@ -420,33 +420,33 @@ sapply(6:13, generate_protein, fasta=T)
 ```
 
     >length6
-    FYSDQW
+    ARLLIW
 
     >length7
-    DNSLEDL
+    MPCSSLE
 
     >length8
-    HVIPKKWM
+    CGRARWTA
 
     >length9
-    VDCAFTRWM
+    EVVLKTNHV
 
     >length10
-    GSMEEILPNE
+    EDTWSERLSS
 
     >length11
-    CKAKADLFILH
+    ECGRFQNKCQR
 
     >length12
-    IAAVPTEEPDFC
+    ADYEGEYCEVWI
 
     >length13
-    QQKFWGFSHTLGY
+    PQITQCGCQCVIL
 
-    [1] ">length6\nFYSDQW\n\n"         ">length7\nDNSLEDL\n\n"       
-    [3] ">length8\nHVIPKKWM\n\n"       ">length9\nVDCAFTRWM\n\n"     
-    [5] ">length10\nGSMEEILPNE\n\n"    ">length11\nCKAKADLFILH\n\n"  
-    [7] ">length12\nIAAVPTEEPDFC\n\n"  ">length13\nQQKFWGFSHTLGY\n\n"
+    [1] ">length6\nARLLIW\n\n"         ">length7\nMPCSSLE\n\n"       
+    [3] ">length8\nCGRARWTA\n\n"       ">length9\nEVVLKTNHV\n\n"     
+    [5] ">length10\nEDTWSERLSS\n\n"    ">length11\nECGRFQNKCQR\n\n"  
+    [7] ">length12\nADYEGEYCEVWI\n\n"  ">length13\nPQITQCGCQCVIL\n\n"
 
 ## BLASTp search against nr — are your peptides “unique in nature”?
 
