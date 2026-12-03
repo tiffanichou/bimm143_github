@@ -1,0 +1,22 @@
+---
+title: "Class 04"
+author: "Tiffani Chou (200060122)"
+format: gfm
+---
+
+```{r}
+# Class 4 my first R script
+x <- 1:50
+plot(x)
+```
+
+
+```{r}
+plot(x, sin(x))
+```
+
+
+```{r}
+plot(x, sin(x), typ="l", col="blue", lwd=3)
+```
+

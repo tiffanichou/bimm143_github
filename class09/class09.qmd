@@ -1,7 +1,7 @@
 ---
 title: "Class 09: Structural Bioinformatics (pt1)."
 author: "Tiffani Chou (200060122)"
-format: gfm
+format: html
 ---
 
 ## Background
