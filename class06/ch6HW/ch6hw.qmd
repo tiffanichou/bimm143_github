@@ -1,0 +1,34 @@
+---
+title: "Class 6 HW"
+author: "Tiffani Chou (200060122)"
+format: pdf
+---
+
+```{r}
+library(bio3d)
+
+# Input is the protein PDB ID
+# Function plots the B-factors of the alpha carbon atoms in chain A
+# Outputs the B-factor plot
+protein_plot <- function(protein_id) {
+  
+  # Reads protein
+  protein <- read.pdb(protein_id)
+  
+  # Filters chain A and alpha-carbon atoms
+  chainA <- trim.pdb(protein, chain="A", elety="CA")
+  
+  # Gets the B-factor values for the alpha-carbon atoms in chain A
+  b_factors <- chainA$atom$b
+  
+  # Plots the B-factors in a line graph
+  plotb3(b_factors, sse=chainA, typ="l", ylab="Bfactor")
+}
+```
+
+```{r}
+protein_plot("4AKE")
+protein_plot("1AKE")
+protein_plot("1E4Y")
+```
+

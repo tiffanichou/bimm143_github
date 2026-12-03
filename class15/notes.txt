@@ -1,0 +1,44 @@
+Nano is a simple text editor.
+Some key UNIX commands include
+
+- pwd:   Print Working Dir (where are we)
+- cd:    Change Directory (move around)
+- ls:    List files in current Dir
+- mkdir: Make a new Dir (new folder)
+- less:  Pager to display/read txt files (q to exit)
+- rm:    ReMove, i.e. delete BE CAREFUL!!!
+
+> Q. Can you list out all PDF files in your Downloads?
+
+ls ~/Downloads/*.pdf
+
+> Q. Can I create a new dir in my ~/Downloads dir called pdfs
+
+mkdir ~/Downloads/pdfs
+
+> Q. Can I move all my Downloads pdf files to my new pdfs dir 
+      (i.e. tody up all my PDF files...)
+
+mv ~/Downloads/*.pdf ~/Downloads/pdfs/.
+
+Change the permissions on our AWS keyfile:
+
+chmod 400 "~/Downloads/bimm143_key.pem"
+
+Save the keyfile to a shell variable $KEY
+
+KEY="/Users/tiffanichou/Downloads/bimm143_key.pem"
+SERVER="ubuntu@ec2-16-147-69-27.us-west-2.compute.amazonaws.com"
+
+Connect to remote machine
+ssh -i $KEY $SERVER
+
+scp -i $KEY $SERVER:/home/ubuntu/work/mm-second.x.zebrafish.tsv .
+
+> Q1. What does the star character accomplish in gunzip *.faa.gz command here? Ask Barry, or your class neighbor, if you are not sure!
+Wild card, matches anything...
+
+> Q2. How many sequences are in this mouse.1.protein.faa file? Hint: Try using grep to figure this out…
+57055
+
+
