@@ -1,7 +1,7 @@
 ---
 title: "Class 19: Investigating Pertussis Resurgence"
 author: "Tiffani Chou (200060122)"
-format: pdf
+format: gfm
 toc: TRUE
 ---
 

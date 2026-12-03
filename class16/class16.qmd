@@ -1,7 +1,7 @@
 ---
 title: "Class 16: Analyzing sequencing data in the cloud"
 author: "Tiffani Chou (200060122)"
-format: pdf
+format: gfm
 ---
 
 > Q. What shell command can you use to view the top few files of your FASTQ file?

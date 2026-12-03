@@ -1,7 +1,7 @@
 ---
 title: "Class 15: Using AWS Instances"
 author: "Tiffani Chou (200060122)"
-format: pdf
+format: gfm
 ---
 
 > Q1. What does the star character accomplish in gunzip *.faa.gz command here? Ask Barry, or your class neighbor, if you are not sure!

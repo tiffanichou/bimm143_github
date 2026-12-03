@@ -1,7 +1,7 @@
 ---
 title: "Class 17 Homework"
 author: "Tiffani Chou (200060122)"
-format: pdf
+format: gfm
 ---
 
 ## Section 4: Population Scale Analysis
